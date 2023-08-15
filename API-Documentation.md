@@ -4,7 +4,14 @@
    1. [술 상세 조회](#술-상세-조회)
    2. [술 목록 조회](#술-목록-조회)
 3. [술 수정](#술-수정)
+4. [술 삭제](#술-삭제)
+1. [장바구니 상품 등록](#장바구니-상품-등록)
 
+2. [술 조회](#술-조회)
+   1. [술 상세 조회](#술-상세-조회)
+   2. [술 목록 조회](#술-목록-조회)
+3. [술 수정](#술-수정)
+4. [술 삭제](#술-삭제)
 
 2. [API 명세 템플릿](#api-명세-템플릿)
 
@@ -350,6 +357,128 @@ Access Token 필요 ✅
 
 <br>
 
+
+
+# 장바구니 상품 등록
+
+* Authentication
+
+Access Token 필요 ✅
+
+- 구매자만 장바구니 상품 등록이 가능하다.
+  <br>
+
+* URL
+
+`POST /cart-items`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+| liquorId  | Long |   주문번호 id   |     Required     |
+
+<br>
+
+* Example Request
+
+```json
+{
+  "liquorId": 1
+}
+```
+
+<br>
+
+* Response Parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 201,
+  "code": "C101",
+  "message": "장바구니 상품 등록이 완료되었습니다.",
+  "data": null
+}
+```
+
+<br>
+
+# 장바구니 상품 수량 수정
+
+* Authentication
+
+Access Token 필요 ✅
+
+<br>
+
+* URL
+
+`PATCH /cart-items/{cartItemId}`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+|   Parameter    |  Type   | Description | Requirement Type |
+|:--------------:|:-------:|:-----------:|:----------------:|
+| liquorQuantity | Integer |   장바구니 수량   |     Required     |
+
+<br>
+
+* Example Request
+
+```json
+{
+  "liquorQuantity": 3
+}
+```
+
+<br>
+
+* Response Parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 200,
+  "code": "C101",
+  "message": "장바구니 아이템의 수량이 변경되었습니다.",
+  "data": null
+}
+```
+
+<br>
+
+----------------------------------------
 # API 명세 템플릿
 
 * Authentication
