@@ -1,0 +1,56 @@
+## Java code style
+
+Java code style은 [Google Java Style Guide](https://github.com/google/styleguide/blob/gh-pages/intellij-java-google-style.xml)를 따르되 일부 수정하여 사용한다.
+
+### 적용 방법
+
+IntelliJ IDEA를 사용할 경우 다음 과정을 따라 적용한다. 
+
+1. IntelliJ IDEA code style XML을 다운한다.
+2. IntelliJ를 실행한다.
+3. `Settings` - `Editor` - `Code Style` - `Java`을 따라 이동한다.
+4. Scheme 옆 톱니바퀴를 클릭한다.
+5. Import Scheme 클릭
+6. 1번에서 다운로드 받은 파일을 선택한다.
+
+### Tab size
+
+Tab size는 4로 사용한다. (기본값: 2)
+
+### 개행 컨벤션
+
+1. parameter
+2. Stream API
+
+### final
+
+code 위치에 따른 제약 사항은 다음과 같다.
+
+* production code
+  * method parameter에 `final`을 달아야한다.
+  * 재할당 가능성이 없는 field, variable에 `final`을 달아야한다.
+* test code
+  * `final`을 생략한다.
+
+
+production code는 반드시 final을 달아야한다.
+
+### static factory method
+
+[정적 팩토리 메서드(Static Factory Method)는 왜 사용할까? - Tecoble](https://tecoble.techcourse.co.kr/post/2020-05-26-static-factory-method/)를 참고한다.
+
+* from: 하나의 매개 변수로 객체를 생성
+* of: 둘 이상의 매개 변수로 객체를 생성
+
+### boolean naming
+
+* `isXXX`: 매개 변수와 동등한 지를 표현할 때 사용
+* `canXXX`: 행위를 할 수 있는 지 표현할 때 사용
+* `existsXXX`: 매개 변수가 존재하는 지 표현할 때 사용
+* `hasXXX`: 매개 변수를 소유하고 있는지 표현할 때 사용
+
+## Java class convention
+
+### 대표 class
+
+하나의 java 파일에는 하나의 class만 존재해야한다.
