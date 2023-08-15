@@ -92,16 +92,7 @@ Tab size는 4로 사용한다. (기본값: 2)
 
 ### final
 
-code 위치에 따른 제약 사항은 다음과 같다.
-
-* production code
-  * method parameter에 `final`을 달아야한다.
-  * 재할당 가능성이 없는 field, variable에 `final`을 달아야한다.
-* test code
-  * `final`을 생략한다.
-
-
-production code는 반드시 final을 달아야한다.
+final은 붙이지 않는다.
 
 ### static factory method
 
