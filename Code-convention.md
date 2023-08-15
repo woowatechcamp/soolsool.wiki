@@ -20,7 +20,75 @@ Tab size는 4로 사용한다. (기본값: 2)
 ### 개행 컨벤션
 
 1. parameter
+  * 기본적으로 다음과 같이 작성한다.
+    ```java
+    // example
+    public void method(final Integer param1, final Long param2) {
+    }
+
+    // or
+    @Column(name = "email", unique = true, nullable = false, length = 100)
+    private String email;
+    ```
+  * method signature 길이가 120자를 초과할 경우 다음과 같이 작성한다.
+    ```java
+    // example
+    public void method(
+        final int param1,
+        final char param2,
+        final String param3
+    ) {
+        // code
+    }
+    ```
+  * class annotation parameter가 2개 이상일 경우 다음과 같이 작성한다.
+    ```java
+    // example
+    @Entity
+    @Table(
+        name = "users",
+        indexes = @Index(columnList = "publishedDateOn")
+    )
+    public class Users {
+        // definition
+    }
+    ```
+  * method annotation parameter가 2개 이상일 경우 다음과 같이 작성한다.
+    ```java
+    // example
+    @ExceptionHandler({
+            IllegalArgumentException.class,
+            CustomException.class
+    })
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    protected ErrorResponse exampleHandler(Exception e) {
+    }
+    ```
+
 2. Stream API
+
+  * 첫 라인은 stream()으로 마무리하고, 이후 한 라인 당 한 메서드 할당
+    ```java
+    // example
+    List<Price> numbers = new ArrayList<>();
+
+    long sum = numbers.stream()
+        .map(Price::getValue)
+        .reduce(Integer::add)
+        .orElse(0L);
+    ```
+    
+  * 코드가 라인을 초과할 경우 자동 정렬에 따라 개행
+    ```java
+    // example
+    List<Price> numbers = new ArrayList<>();
+
+    long sum = numbers.stream()
+        .map(Price::getValue)
+        .reduce(Integer::add)
+        .orElseThrow(() -> new IllegalArgumentException(
+                "{120자를 초과하는 코드}"));
+    ```
 
 ### final
 
