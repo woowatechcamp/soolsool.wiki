@@ -74,7 +74,7 @@ Access Token 필요 ✅
     "data": null
 }
 ```
-# 술 등록
+# 술 조회
 
 ## 술 상세 조회
 
