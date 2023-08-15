@@ -478,6 +478,78 @@ Access Token 필요 ✅
 
 <br>
 
+
+## 장바구니 전체 조회
+
+* Authentication
+
+Access Token 필요 ✅
+
+<br>
+
+* URL
+
+`GET /cart-items`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Example Request
+
+```json
+{
+}
+```
+
+<br>
+
+* Response Parameters
+
+|   Parameter    |  Type   |  Description  |
+|:--------------:|:-------:|:-------------:|
+|       id       | Integer |  장바구니 아이템 Id  |    
+|   liquorName   | Integer | 장바구니 아이템  이름  |  
+|  liquorPrice   | String  | 장바구니 아이템  가격  |    
+|    imageUrl    | String  | 장바구니 아이템  이미지 |   
+| liquorQuantity | Integer | 장바구니 아이템  수량  | 
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 200,
+  "code": "C101",
+  "message": "장바구니 조회가 완료되었습니다.",
+  "data": [
+    {
+      "id": 1,
+      "liquorName": 1,
+      "liquorPrice": 1,
+      "imageUrl": 1,
+      "liquorQuantity": 1
+    },
+    {
+    }
+  ]
+}
+```
+
+<br>
 ----------------------------------------
 # API 명세 템플릿
 
