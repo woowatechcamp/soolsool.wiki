@@ -68,3 +68,13 @@ source ./soolsool-mysql.env
 ## IntelliJ Java code style 적용
 
 TODO: [이 곳의 내용을 옮긴다.](https://github.com/woowatechcamp/soolsool/wiki/Code-convention#%EC%A0%81%EC%9A%A9-%EB%B0%A9%EB%B2%95)
+
+## IntelliJ tip
+
+* 파일 저장 시 코드 자동 정렬 및 import 최적화
+
+  ![image](https://github.com/woowatechcamp/soolsool/assets/97666463/d28e83f5-4359-48da-ae3b-402d8d4ed967)
+
+* EOF 에러 예방
+
+  ![image](https://github.com/woowatechcamp/soolsool/assets/97666463/4a8032bd-84c7-43c5-90d7-2dbf701aed2f)
