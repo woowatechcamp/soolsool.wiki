@@ -223,7 +223,7 @@ Access Token 필요 ❌
 <br>
 
 
-## 술 수정
+# 술 수정
 
 * Authentication
 
