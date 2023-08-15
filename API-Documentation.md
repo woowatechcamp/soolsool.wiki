@@ -480,7 +480,7 @@ Access Token 필요 ✅
 <br>
 
 
-## 장바구니 전체 조회
+# 장바구니 전체 조회
 
 * Authentication
 
