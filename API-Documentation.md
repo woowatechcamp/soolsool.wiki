@@ -8,11 +8,11 @@
 
 5. [장바구니 상품 등록](#장바구니-상품-등록)
 6. [장바구니 전체 조회](#장바구니-전체-조회)
+7. [장바구니 상품 수량 수정](#장바구니-상품-수량-수정)
 8. [장바구니 삭제](#장바구니-삭제)
    1. [장바구니 상품 삭제](#장바구니-상품-삭제)
-   2. [장바구니 삭제](#장바구니-목록-삭제)
+   2. [장바구니 목록 삭제](#장바구니-목록-삭제)
 
-7. [장바구니 수정](#장바구니-수정)
 
 2. [API 명세 템플릿](#api-명세-템플릿)
 
@@ -551,7 +551,8 @@ Access Token 필요 ✅
 ```
 
 <br>
-# 장바구니삭제
+
+# 장바구니 삭제
 
 ## 장바구니 상품 삭제
 
@@ -602,6 +603,61 @@ Access Token 필요 ✅
   "status": 204,
   "code": "C101",
   "message": "장바구니 삭제가 완료되었습니다.",
+  "data": null
+}
+```
+
+## 장바구니 목록 삭제
+
+* Authentication
+
+Access Token 필요 ✅
+
+<br>
+
+* URL
+
+`DELETE /cart-items`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Example Request
+
+```json
+{
+}
+```
+
+<br>
+
+* Response Parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 204,
+  "code": "C101",
+  "message": "장바구니의 모든 품목이 삭제되었습니다.",
   "data": null
 }
 ```
