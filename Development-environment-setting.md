@@ -1,0 +1,68 @@
+## 환경 변수 관리
+
+### 환경 변수 제약사항
+
+* 환경 변수는 파일로 관리한다.
+* 하나의 파일은 하나의 주제를 갖는다. (e.g. JWT secret, database)
+* 파일명은 `soolsool-{subject}.env`의 형태를 갖는다.
+
+프로젝트에서 사용하는 환경 변수를 다음과 같이 관리한다.
+
+* 환경 변수를 파일로 관리한다.
+* 하나의 파일은 하나의 주제를 갖는다. (e.g. JWT secret, database)
+
+### 단위 파일 작성
+
+예를 들어 MySQL 환경 변수의 경우 다음과 같이 `soolsool-mysql.env`를 작성한다.
+
+```shell
+export SOOLSOOL_MYSQL_URL=jdbc:mysql://localhost:3306/mysql
+export SOOLSOOL_MYSQL_USERNAME=username
+export SOOLSOOL_MYSQL_PASSWORD=password
+```
+
+### Shell run command 파일 수정
+
+단위 파일을 Shell run command에 추가한다. 예를 들어, zsh을 사용하고 파일 경로가 `./soolsool-mysql.env`일 경우 다음과 같이 수정한다.
+
+```shell
+source ./soolsool-mysql.env
+```
+
+이후 `source ./.zshrc` 명령어를 실행하여 환경 변수를 등록한다.
+
+> 새로 등록한 환경 변수는 재부팅하기 전까지 적용되지 않는다. 혹은 해당 terminal에서 IDE를 실행하면 적용된다.
+
+## IntelliJ terminal launch setting
+
+다음의 단계를 수행하여 terminal에서 IntelliJ를 실행할 수 있다.
+
+1. `/usr/local/bin`으로 이동한다.
+    
+    ```shell
+    cd /usr/local/bin
+    ```
+    
+2. IntelliJ 실행 명령어 파일을 생성한다.
+        
+   ```shell
+   #!/bin/sh
+    
+   open -na "IntelliJ IDEA.app" --args "$@"
+   ```
+    
+3. 생성한 파일을 실행할 수 있도록 권한을 수정한다.
+    
+   ```shell
+   sudo chmod 777 idea
+   ```
+    
+4. 명령어를 이용하여 IntelliJ를 실행한다.
+    
+   ```shell
+   idea
+   ```
+
+## IntelliJ Java code style 적용
+
+TODO: [이 곳의 내용을 옮긴다.](https://github.com/woowatechcamp/soolsool/wiki/Code-convention#%EC%A0%81%EC%9A%A9-%EB%B0%A9%EB%B2%95)
