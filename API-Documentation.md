@@ -3,7 +3,7 @@
 2. [술 조회](#상품-조회)
 
     1. [술 상세 조회](#술-상세-조회)
-    2. [카테고리 조회](#카테고리-조회)
+    2. [술 목록 조회](#술-목록-조회)
  
 
 
@@ -146,6 +146,85 @@ Access Token 필요 ❌
 
 <br>
 
+## 술 목록 조회
+
+* Authentication
+
+Access Token 필요 ❌
+
+- `page = 0, size = 10` 을 기본값으로 한다.
+- region, type 이 없을 때 전체 검색한다.
+
+<br>
+
+* URL
+
+`GET /liquors?page=&size=&region=&type=`
+
+<br>
+
+* Request Param Data
+
+| Parameter |  Type   | Description | Requirement Type |
+|:---------:|:-------:|:-----------:|:----------------:|
+|   page    | Integer |     페이지     |     Optional     |
+|   size    | Integer |   페이지 크기    |     Optional     |
+|  region   | String  |     지역명     |     Optional     |
+|   type    | String  |    제조 방식    |     Optional     |
+
+<br>
+
+* Request Form Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Example Request
+
+<br>
+
+* Response Parameters
+
+| Parameter |  Type   | Description |
+|:---------:|:-------:|:-----------:|
+|    id     | Integer |    술 Id     |    
+|   name    | Integer |    술 이름     |  
+|   price   | String  |    술 가격     |    
+| imageUrl  | String  |    술 이미지    |   
+|   stock   | Integer |    술 재고량    | 
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 200,
+  "code": "L101",
+  "message": "술 목록 조회가 완료되었습니다.",
+  "data": [
+    {
+      "liquorId" : 1,
+      "name": "안동소주",
+      "brand": "일품",
+      "price": 4500,
+      "imageUrl": "soolsool.png",
+      "stock": 100,
+      "alcohol": 25,
+      "volume": 1
+    },
+    {
+      "liquorId": 2,,,
+    }
+  ]
+}
+```
+
+<br>
+
+
 # API 명세 템플릿
 
 * Authentication
@@ -209,3 +288,5 @@ Access Token 필요 ✅ | ❌
 ```
 
 <br>
+
+
