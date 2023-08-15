@@ -56,7 +56,7 @@ Access Token 필요 ✅
   "imageUrl" : "soolsool.png",
   "stock" : 100,
   "alcohol" : 25,
-  "volume" : 1,
+  "volume" : 1
   
 }
 ```
@@ -81,6 +81,75 @@ Access Token 필요 ✅
 }
 ```
 
+
+
+## 술 상세 조회
+
+* Authentication
+
+Access Token 필요 ❌
+
+<br>
+
+* URL
+
+`GET /liquors/{liquorId}`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Example Request
+
+<br>
+
+* Response Parameters
+
+| Parameter |  Type   | Description |
+|:---------:|:-------:|:-----------:|
+|    id     |  Long   |    술 id     |
+|   name    | String  |    술 이름     |
+|   price   | String  |    술 가격     |
+|   brand   | String  |    술 브랜드    |
+| imageUrl  | String  |  술 이미지 url  |
+|   stock   | Integer |    술 재고량    |
+|  alcohol  | Double  |    술 도수     |
+|  volume   | Integer |    술 용량     |
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 201,
+  "code": "L101",
+  "message": "술 상세 조회가 완료되었습니다.",
+  "data": {
+    "name": "안동소주",
+    "brand": "일품",
+    "price": 4500,
+    "imageUrl": "soolsool.png",
+    "stock": 100,
+    "alcohol": 25,
+    "volume": 1
+  }
+}
+```
+
+<br>
 
 # API 명세 템플릿
 
