@@ -23,7 +23,9 @@ export SOOLSOOL_MYSQL_PASSWORD=password
 
 ### Shell run command 파일 수정
 
-단위 파일을 Shell run command에 추가한다. 예를 들어, zsh을 사용하고 파일 경로가 `./soolsool-mysql.env`일 경우 다음과 같이 수정한다.
+단위 파일을 Shell run command에 추가한다. 
+
+예를 들어, zsh을 사용하고 파일 경로가 `./soolsool-mysql.env`일 경우 `./.zshrc` 파일에 다음 항목을 추가한다.
 
 ```shell
 source ./soolsool-mysql.env
