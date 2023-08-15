@@ -45,7 +45,11 @@ source ./soolsool-mysql.env
     cd /usr/local/bin
     ```
     
-2. IntelliJ 실행 명령어 파일을 생성한다.
+2. IntelliJ 실행 명령어 파일 `idea`를 생성하고 다음과 같이 작성한다.
+
+   ```shell
+   vim idea
+   ```
         
    ```shell
    #!/bin/sh
