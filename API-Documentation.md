@@ -296,6 +296,60 @@ Access Token 필요 ✅
 
 <br>
 
+# 술 삭제
+
+Access Token 필요 ✅
+
+- 술 정보 삭제는 판매자만 가능하다.
+  <br>
+
+* URL
+
+`DELETE /liquors/{liquorId}`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Example Request
+
+```json
+```
+
+<br>
+
+* Response Parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 204,
+  "code": "L101",
+  "message": "술 정보 삭제가 완료되었습니다.",
+  "data": null
+}
+```
+
+<br>
+
 # API 명세 템플릿
 
 * Authentication
