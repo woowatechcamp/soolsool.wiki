@@ -1,9 +1,9 @@
 1. [술 등록](#술-등록)
 
-2. [술 조회](#상품-조회)
+2. [술 조회](#술-조회)
    1. [술 상세 조회](#술-상세-조회)
    2. [술 목록 조회](#술-목록-조회)
- 
+3. [술 수정](#술-수정)
 
 
 2. [API 명세 템플릿](#api-명세-템플릿)
@@ -223,6 +223,79 @@ Access Token 필요 ❌
 
 <br>
 
+
+## 술 정보 수정
+
+* Authentication
+
+Access Token 필요 ✅
+
+- 판매자만 술 정보 수정이 가능하다.
+
+<br>
+
+* URL
+
+`PUT /liquors/{liquorId}`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter |  Type   | Description | Requirement Type |
+|:---------:|:-------:|:-----------:|:----------------:|
+|   name    | String  |    술 이름     |     Required     |
+|   price   | String  |    술 가격     |     Required     |
+|   brand   | String  |    술 브랜드    |     Required     |
+| imageUrl  | String  |  술 이미지 url  |     Optional     |
+|   stock   | Integer |    술 재고량    |     Required     |
+|  alcohol  | Double  |    술 도수     |     Required     |
+|  volume   | Integer |    술 용량     |     Required     |
+
+<br>
+
+* Example Request
+
+```json
+{
+    "name": "안동소주",
+    "brand": "일품",
+    "price": 4500,
+    "imageUrl": "soolsool.png",
+    "stock": 100,
+    "alcohol": 25,
+    "volume": 1
+}
+```
+
+<br>
+
+* Response Parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 200,
+  "code": "L101",
+  "message": "술 정보 수정이 완료되었습니다.",
+  "data": null
+}
+```
+
+<br>
 
 # API 명세 템플릿
 
