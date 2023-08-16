@@ -387,6 +387,7 @@ Access Token 필요 ✅
 | Parameter | Type | Description | Requirement Type |
 |:---------:|:----:|:-----------:|:----------------:|
 | liquorId  | Long |   주문번호 id   |     Required     |
+| quantity  | Long |   상품 수량  |     Required     |
 
 <br>
 
@@ -394,7 +395,8 @@ Access Token 필요 ✅
 
 ```json
 {
-  "liquorId": 1
+  "liquorId": 1,
+  "quantity": 3
 }
 ```
 
