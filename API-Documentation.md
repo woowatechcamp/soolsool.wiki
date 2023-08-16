@@ -705,9 +705,14 @@ Access Token 필요 ❌
 
 ```json
 {
+  "roleName": "CUSTOMER",
+  "email": "woowa@naver.com",
+  "password": "woowa",
+  "name": "김배달",
+  "mileage": "13000",
+  "address": "잠실역 루터회관"
 }
 ```
-
 <br>
 
 * Response Parameters
