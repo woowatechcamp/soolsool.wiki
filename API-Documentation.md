@@ -663,7 +663,307 @@ Access Token 필요 ✅
   "data": null
 }
 ```
+## 멤버 등록
 
+* Authentication
+
+Access Token 필요 ❌
+
+<br>
+
+* URL
+
+`POST /members`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter |  Type  | Description | Requirement Type |
+|:---------:|:------:|:-----------:|:----------------:|
+| roleName  | String |     역할      |     Optional     |
+|   email   | String |     이메일     |     Required     |
+| password  | String |    비밀번호     |     Required     |
+|   name    | String |     이름      |     Required     |
+|  mileage  | String |    마일리지     |     Required     |
+|  address  | String |     주소      |     Required     |
+
+<br>
+
+* Example Request
+
+```json
+{
+}
+```
+
+<br>
+
+* Response Parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 201,
+  "code": "M101",
+  "message": "회원 등록이 완료되었습니다.",
+  "data": null
+}
+```
+
+<br>
+
+## 멤버 조회
+
+* Authentication
+
+Access Token 필요 ✅
+
+<br>
+
+* URL
+
+`GET /members`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+  <br>
+
+* Example Request
+
+```json
+{
+}
+```
+
+<br>
+
+* Response Parameters
+
+| Parameter |  Type  | Description |
+|:---------:|:------:|:-----------:|
+| roleName  | String |     역할      |    
+|   email   | String |     이메일     |    
+|   name    | String |     이름      |    
+|  mileage  | String |    마일리지     |   
+|  address  | String |     주소      |     
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 200,
+  "code": "M101",
+  "message": "회원 조회가 완료되었습니다.",
+  "data": {
+  }
+}
+```
+
+## 멤버 수정
+
+* Authentication
+
+Access Token 필요 ✅
+
+<br>
+
+* URL
+
+`PATCH /members`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter |  Type  | Description | Requirement Type |
+|:---------:|:------:|:-----------:|:----------------:|
+| password  | String |    비밀번호     |     Required     |
+|   name    | String |     이름      |     Required     |
+|  address  | String |     주소      |     Required     |
+
+- 비밀 번호, 이름 , 주소만 바꿀 수 있다.
+
+<br>
+
+* Example Request
+
+```json
+{
+}
+```
+
+<br>
+
+* Response Parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 200,
+  "code": "M101",
+  "message": "회원 수정이 완료되었습니다.",
+  "data": null
+}
+```
+
+<br>
+
+## 멤버 마일리지 수정
+
+* Authentication
+
+Access Token 필요 ✅
+
+<br>
+
+* URL
+
+`PUT /members/mileage`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter |  Type  | Description | Requirement Type |
+|:---------:|:------:|:-----------:|:----------------:|
+|  mileage  | String |    마일리지     |     Required     |
+
+<br>
+
+* Example Request
+
+```json
+{
+  "mileage": 2000
+}
+```
+
+<br>
+
+* Response Parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 200,
+  "code": "M101",
+  "message": "회원 마일리지 수정이 완료되었습니다.",
+  "data": null
+}
+```
+
+<br>
+
+## 멤버 삭제
+
+* Authentication
+
+Access Token 필요 ✅
+
+<br>
+
+* URL
+
+`DELETE /members`
+
+<br>
+
+* Request Param Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Request Form Data
+
+| Parameter | Type | Description | Requirement Type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+<br>
+
+* Example Request
+
+```json
+{
+}
+```
+
+<br>
+
+* Response Parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+<br>
+
+* Example Response
+
+```json
+{
+  "status": 204,
+  "code": "M101",
+  "message": "회원 삭제가 완료되었습니다.",
+  "data": null
+}
+```
+
+<br>
 -----------------------------------------------------------------------------
 # API 명세 템플릿
 
