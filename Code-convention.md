@@ -92,7 +92,8 @@ Tab size는 4로 사용한다. (기본값: 2)
 
 ### final
 
-final은 붙이지 않는다.
+* production code에는 불가능한 경우가 아니면 모두 붙인다.
+* test code에는 붙이지 않는다.
 
 ### static factory method
 
