@@ -791,8 +791,21 @@ Access Token 필요 ✅
   "status": 200,
   "code": "M101",
   "message": "회원 조회가 완료되었습니다.",
-  "data": {
-  }
+  "data": [{
+  "status": 200,
+  "code": "M101",
+  "message": "회원 조회가 완료되었습니다.",
+  "data": [
+    {
+      "roleName": "CUSTOMER",
+      "email": "woowa@naver.com",
+      "password": "woowa",
+      "name": "김배달",
+      "mileage": "13000",
+      "address": "잠실역 루터회관"
+    },
+    {}
+  ]
 }
 ```
 
