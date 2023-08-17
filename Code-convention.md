@@ -115,7 +115,11 @@ Tab size는 4로 사용한다. (기본값: 2)
 
 하나의 java 파일에는 하나의 class만 존재해야한다.
 
-## Controller
+### layer naming
+
+컨트롤러 패키지는 controller, 서비스 패키지는 service로 짓는다.
+
+### controller
 
 컨트롤러 클래스 내에서 메서드 명을 작성할 때는 아래와 같은 접미사를 붙인다.
 
@@ -126,7 +130,7 @@ Tab size는 4로 사용한다. (기본값: 2)
 * [PATCH] modifyOrder() – 수정만 하는 유형의 controller 메서드
 * [DELETE] removeOrder() – 삭제만 하는 유형의 controller 메서드
 
-## Service
+### service
 
 서비스 클래스 안에서 메서드 명을 작성 할 때는 아래와 같은 접두사를 붙인다.
 
