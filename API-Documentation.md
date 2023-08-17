@@ -18,7 +18,7 @@
 - code : 결과에 할당되는 유니크한 코드 값입니다.
 
 
-```
+```java
     @GetMapping("/hello")
     public ResponseEntity<ApiResponse> get() {
 
