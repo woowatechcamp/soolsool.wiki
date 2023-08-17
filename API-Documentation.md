@@ -17,6 +17,15 @@
 - data : 결과 객체를 JSON 형태로 나타냅니다.
 - code : 결과에 할당되는 유니크한 코드 값입니다.
 
+
+```
+    @GetMapping("/hello")
+    public ResponseEntity<ApiResponse> get() {
+
+        return ResponseEntity.ok(ApiResponse.of(DefaultResultCode.DEFAULT_RESULT_CODE, data));
+    }
+```
+
 # 예외 응답
 
 ```json
