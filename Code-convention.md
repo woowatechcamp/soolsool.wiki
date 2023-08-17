@@ -114,3 +114,24 @@ Tab size는 4로 사용한다. (기본값: 2)
 ### 대표 class
 
 하나의 java 파일에는 하나의 class만 존재해야한다.
+
+## Controller
+
+컨트롤러 클래스 내에서 메서드 명을 작성할 때는 아래와 같은 접미사를 붙인다.
+
+* [GET] orderList() – 목록 조회 유형의 서비스
+* [GET] orderDetails() – 단 건 상세 조회 유형의 controller 메서드
+* [PUT] saveOrder() – 등록/수정/삭제 가 동시에 일어나는 유형의 controller 메서드
+* [POST] addOrder() – 등록만 하는 유형의 controller 메서드
+* [PATCH] modifyOrder() – 수정만 하는 유형의 controller 메서드
+* [DELETE] removeOrder() – 삭제만 하는 유형의 controller 메서드
+
+## Service
+
+서비스 클래스 안에서 메서드 명을 작성 할 때는 아래와 같은 접두사를 붙인다.
+
+* [GET] findOrder() - 조회 유형의 service 메서드
+* [PUT] saveOrder() – 등록/수정/삭제 가 동시에 일어나는 유형의 service 메서드
+* [POST] addOrder() - 등록 유형의 service 메서드
+* [PATCH] modifyOrder() - 변경 유형의 service 메서드
+* [DELETE] removeOrder() - 삭제 유형의 service 메서드
