@@ -236,17 +236,14 @@ Access Token 필요 ❌
   "message": "술 목록 조회가 완료되었습니다.",
   "data": [
     {
-      "liquorId" : 1,
+      "id" : 1,
       "name": "안동소주",
-      "brand": "일품",
       "price": 4500,
       "imageUrl": "soolsool.png",
-      "stock": 100,
-      "alcohol": 25,
-      "volume": 1
+      "stock": 100
     },
     {
-      "liquorId": 2,,,
+      "id": 2,,,
     }
   ]
 }
