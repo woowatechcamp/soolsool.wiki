@@ -883,7 +883,7 @@ Access Token 필요 ✅
 
 <br>
 
-# 멤버 마일리지 수정
+# 멤버 마일리지 충전
 
 * Authentication
 
@@ -893,7 +893,7 @@ Access Token 필요 ✅
 
 * URL
 
-`PUT /members/mileage`
+`PATCH /members/mileage`
 
 <br>
 
