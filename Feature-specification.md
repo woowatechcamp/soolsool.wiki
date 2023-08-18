@@ -56,11 +56,7 @@
   - JWT의 claim은 subject로 회원 id를 갖고, 추가 claim으로 role을 가진다.
   - JWT access token 만료 시간은 1시간이다.
   - JWT refresh token은 일주일이다.
-
-### 인과 관리
-
-- 유효한 토큰을 가진 회원의 Role을 ArgumentResolver로 관리한다.
-  - Controller에서는 @Customer, @Vendor로 구분한다.
+- controller method 단위에서 인가 범위를 다룬다.
 
 ## 술 관리
 
