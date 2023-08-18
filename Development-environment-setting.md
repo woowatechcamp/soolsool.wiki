@@ -82,3 +82,9 @@ TODO: [이 곳의 내용을 옮긴다.](https://github.com/woowatechcamp/soolsoo
 * EOF 에러 예방
 
   ![image](https://github.com/woowatechcamp/soolsool/assets/97666463/4a8032bd-84c7-43c5-90d7-2dbf701aed2f)
+
+## 여러 branch 삭제 방법
+
+`for branch in $(git branch | grep "feature/"); do git branch -D $branch; done`
+
+feature/**에 해당하는 브랜치를 삭제한다.
