@@ -85,6 +85,8 @@ TODO: [이 곳의 내용을 옮긴다.](https://github.com/woowatechcamp/soolsoo
 
 ## 여러 branch 삭제 방법
 
-`for branch in $(git branch | grep "feature/"); do git branch -D $branch; done`
+```
+for branch in $(git branch | grep "feature/"); do git branch -D $branch; done
+```
 
 feature/**에 해당하는 브랜치를 삭제한다.
