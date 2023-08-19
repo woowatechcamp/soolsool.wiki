@@ -1,14 +1,26 @@
-# 정상 응답
+## API 응답 양식
+
+### controller 예시
+
+```java
+@GetMapping("/hello")
+public ResponseEntity<ApiResponse> get(){
+
+    return ResponseEntity.ok(ApiResponse.of(DefaultResultCode.DEFAULT_RESULT_CODE,data));
+    }
+```
+
+### 정상 응답
 
 ```json
 {
-    "status": 200,
-    "code": "M109",
-    "message": "회원 이미지 변경에 성공하였습니다.",
-    "data": {
-        "status": "success",
-        "imageUrl": "https://xxx.com/A.jpg"
-    }
+  "status": 200,
+  "code": "M109",
+  "message": "회원 이미지 변경에 성공하였습니다.",
+  "data": {
+    "status": "success",
+    "imageUrl": "https://xxx.com/A.jpg"
+  }
 }
 ```
 
@@ -17,16 +29,7 @@
 - data : 결과 객체를 JSON 형태로 나타냅니다.
 - code : 결과에 할당되는 유니크한 코드 값입니다.
 
-
-```java
-    @GetMapping("/hello")
-    public ResponseEntity<ApiResponse> get() {
-
-        return ResponseEntity.ok(ApiResponse.of(DefaultResultCode.DEFAULT_RESULT_CODE, data));
-    }
-```
-
-# 예외 응답
+### 예외 응답
 
 ```json
 {
@@ -40,122 +43,96 @@
 - status : http status code를 작성합니다.
 - code : 에러에 할당되는 유니크한 코드 값입니다.
 
+## 술 endpoint
 
-# 술 등록
-- 술 등록은 판매자만 가능하다.
+### 술 등록
 
-* Authentication
+#### Constraints
 
-Access Token 필요 ✅
+| HTTP method | URL      | Authentication | Role |
+|-------------|----------|----------------|------|
+| POST        | /liquors | ✅              | 판매자  |
 
-<br>
+#### Request form data
 
-* URL
+| Parameter |  Type   | Description | Requirement type |
+|:---------:|:-------:|:-----------:|:----------------:|
+|   name    | string  |    술 이름     |     required     |
+|   price   | string  |    술 가격     |     required     |
+|   brand   | string  |    술 브랜드    |     required     |
+| imageUrl  | string  |  술 이미지 url  |                  |
+|   stock   | integer |    술 재고량    |     required     |
+|  alcohol  | double  |    술 도수     |     required     |
+|  volume   | integer |    술 용량     |     required     |
 
-`POST /liquors`
-
-<br>
-
-<br>
-
-* Request Form Data
-
-|Parameter|  Type   |Description|Requirement Type|
-|:---:|:-------:|:---:|:---:|
-|name| String  |술 이름|Required|
-|price| String  |술 가격|Required|
-|brand| String  |술 브랜드|Required|
-|imageUrl| String  |술 이미지 url|Optional|
-|stock| Integer |술 재고량|Required|
-|alcohol| Double  |술 도수|Required|
-|volume| Integer |술 용량|Required|
-
-<br>
-
-* Example Request
+#### Example request
 
 ```json
 {
-  "name" : "안동소주",
-  "brand" : "일품",
-  "price" : 4500,
-  "imageUrl" : "soolsool.png",
-  "stock" : 100,
-  "alcohol" : 25,
-  "volume" : 1
-  
+  "name": "안동소주",
+  "brand": "일품",
+  "price": 4500,
+  "imageUrl": "soolsool.png",
+  "stock": 100,
+  "alcohol": 25,
+  "volume": 1
 }
 ```
 
-<br>
+#### Response parameters
 
-* Response Parameters
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
 
-|Parameter|Type|Description|
-|:---:|:---:|:---:|
-
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
-    "status": 201,
-    "code": "L101",
-    "message": "술 등록이 완료되었습니다.",
-    "data": null
+  "status": 201,
+  "code": "L101",
+  "message": "술 등록이 완료되었습니다.",
+  "data": null
 }
 ```
-# 술 조회
 
-## 술 상세 조회
+### 술 상세 조회
 
-* Authentication
+#### Constraints
 
-Access Token 필요 ❌
+| HTTP method | URL                 | Authentication | Role |
+|-------------|---------------------|----------------|------|
+| GET         | /liquors/{liquorId} | ❌              |      |
 
-<br>
+#### Request param data
 
-* URL
-
-`GET /liquors/{liquorId}`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Example request
 
-* Example Request
+```java
 
-<br>
+```
 
-* Response Parameters
+#### Response parameters
 
 | Parameter |  Type   | Description |
 |:---------:|:-------:|:-----------:|
 |    id     |  Long   |    술 id     |
-|   name    | String  |    술 이름     |
-|   price   | String  |    술 가격     |
-|   brand   | String  |    술 브랜드    |
-| imageUrl  | String  |  술 이미지 url  |
-|   stock   | Integer |    술 재고량    |
-|  alcohol  | Double  |    술 도수     |
-|  volume   | Integer |    술 용량     |
+|   name    | string  |    술 이름     |
+|   price   | string  |    술 가격     |
+|   brand   | string  |    술 브랜드    |
+| imageUrl  | string  |  술 이미지 url  |
+|   stock   | integer |    술 재고량    |
+|  alcohol  | double  |    술 도수     |
+|  volume   | integer |    술 용량     |
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -174,62 +151,47 @@ Access Token 필요 ❌
 }
 ```
 
-<br>
+### 술 목록 조회
 
-## 술 목록 조회
+#### Constraints
 
-* Authentication
+| HTTP method | URL      | Authentication | Role |
+|-------------|----------|----------------|------|
+| GET         | /liquors | ❌              |      |
 
-Access Token 필요 ❌
+#### Request param data
 
-- `page = 0, size = 10` 을 기본값으로 한다.
-- region, type 이 없을 때 전체 검색한다.
-
-<br>
-
-* URL
-
-`GET /liquors?page=&size=&brew=&region=&status=&brand=`
-
-<br>
-
-* Request Param Data
-
-| Parameter |  Type   | Description | Requirement Type |
+| Parameter |  Type   | Description | Requirement type |
 |:---------:|:-------:|:-----------:|:----------------:|
-|   page    | Integer |     페이지     |     Optional     |
-|   size    | Integer |   페이지 크기    |     Optional     |
-|   brew    | String  |    제조 방식    |     Optional     |
-|  region   | String  |     지역명     |     Optional     |
-|  status   | String  |     판매 상태     |     Optional     |
-|   brand    | String  |    브랜드    |     Optional     |
+|   page    | integer |     페이지     |                  |
+|   size    | integer |   페이지 크기    |                  |
+|   brew    | string  |    제조 방식    |                  |
+|  region   | string  |     지역명     |                  |
+|  status   | string  |    판매 상태    |                  |
+|   brand   | string  |     브랜드     |                  |
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Example request
 
-* Example Request
+```json
 
-<br>
+```
 
-* Response Parameters
+#### Response parameters
 
 | Parameter |  Type   | Description |
 |:---------:|:-------:|:-----------:|
-|    id     | Integer |    술 Id     |    
-|   name    | Integer |    술 이름     |  
-|   price   | String  |    술 가격     |    
-| imageUrl  | String  |    술 이미지    |   
-|   stock   | Integer |    술 재고량    | 
+|    id     | integer |    술 Id     |    
+|   name    | integer |    술 이름     |  
+|   price   | string  |    술 가격     |    
+| imageUrl  | string  |    술 이미지    |   
+|   stock   | integer |    술 재고량    | 
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -238,83 +200,64 @@ Access Token 필요 ❌
   "message": "술 목록 조회가 완료되었습니다.",
   "data": [
     {
-      "id" : 1,
+      "id": 1,
       "name": "안동소주",
       "price": 4500,
       "imageUrl": "soolsool.png",
       "stock": 100
     },
     {
-      "id": 2,,,
+      "id": 2
     }
   ]
 }
 ```
 
-<br>
+### 술 수정
 
+#### Constraints
 
-# 술 수정
+| HTTP method | URL                 | Authentication | Role |
+|-------------|---------------------|----------------|------|
+| PUT         | /liquors/{liquorId} | ✅              | 판매자  |
 
-* Authentication
+#### Request param data
 
-Access Token 필요 ✅
-
-- 판매자만 술 정보 수정이 가능하다.
-
-<br>
-
-* URL
-
-`PUT /liquors/{liquorId}`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter |  Type   | Description | Requirement Type |
+| Parameter |  Type   | Description | Requirement type |
 |:---------:|:-------:|:-----------:|:----------------:|
-|   name    | String  |    술 이름     |     Required     |
-|   price   | String  |    술 가격     |     Required     |
-|   brand   | String  |    술 브랜드    |     Required     |
-| imageUrl  | String  |  술 이미지 url  |     Optional     |
-|   stock   | Integer |    술 재고량    |     Required     |
-|  alcohol  | Double  |    술 도수     |     Required     |
-|  volume   | Integer |    술 용량     |     Required     |
+|   name    | string  |    술 이름     |     required     |
+|   price   | string  |    술 가격     |     required     |
+|   brand   | string  |    술 브랜드    |     required     |
+| imageUrl  | string  |  술 이미지 url  |                  |
+|   stock   | integer |    술 재고량    |     required     |
+|  alcohol  | double  |    술 도수     |     required     |
+|  volume   | integer |    술 용량     |     required     |
 
-<br>
-
-* Example Request
+#### Example request
 
 ```json
 {
-    "name": "안동소주",
-    "brand": "일품",
-    "price": 4500,
-    "imageUrl": "soolsool.png",
-    "stock": 100,
-    "alcohol": 25,
-    "volume": 1
+  "name": "안동소주",
+  "brand": "일품",
+  "price": 4500,
+  "imageUrl": "soolsool.png",
+  "stock": 100,
+  "alcohol": 25,
+  "volume": 1
 }
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 | Parameter | Type | Description |
 |:---------:|:----:|:-----------:|
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -325,50 +268,35 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
+### 술 삭제
 
-# 술 삭제
+#### Constraints
 
-Access Token 필요 ✅
+| HTTP method | URL                 | Authentication | Role |
+|-------------|---------------------|----------------|------|
+| DELETE      | /liquors/{liquorId} | ✅              | 판매자  |
 
-- 술 정보 삭제는 판매자만 가능하다.
-  <br>
+#### Request param data
 
-* URL
-
-`DELETE /liquors/{liquorId}`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
-
-* Example Request
+#### Example request
 
 ```json
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 | Parameter | Type | Description |
 |:---------:|:----:|:-----------:|
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -379,42 +307,29 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
+## 장바구니 endpoint
 
+### 장바구니 상품 등록
 
+#### Constraints
 
-# 장바구니 상품 등록
+| HTTP method | URL         | Authentication | Role |
+|-------------|-------------|----------------|------|
+| POST        | /cart-items | ✅              | 구매자  |
 
-* Authentication
+#### Request param data
 
-Access Token 필요 ✅
-
-- 구매자만 장바구니 상품 등록이 가능하다.
-  <br>
-
-* URL
-
-`POST /cart-items`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
+| Parameter |  Type   | Description | Requirement type |
+|:---------:|:-------:|:-----------:|:----------------:|
+| liquorId  |  Long   |   주문번호 id   |     required     |
+| quantity  | integer |    상품 수량    |     required     |
 
-| Parameter | Type | Description | Requirement Type |
-|:---------:|:----:|:-----------:|:----------------:|
-| liquorId  | Long |   주문번호 id   |     Required     |
-| quantity  | Integer |   상품 수량  |     Required     |
-
-<br>
-
-* Example Request
+#### Example request
 
 ```json
 {
@@ -423,16 +338,12 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 | Parameter | Type | Description |
 |:---------:|:----:|:-----------:|
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -443,38 +354,26 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
+### 장바구니 상품 수량 수정
 
-# 장바구니 상품 수량 수정
+#### Constraints
 
-* Authentication
+| HTTP method | URL                      | Authentication | Role |
+|-------------|--------------------------|----------------|------|
+| PATCH       | /cart-items/{cartItemId} | ✅              | 구매자  |
 
-Access Token 필요 ✅
+#### Request param data
 
-<br>
-
-* URL
-
-`PATCH /cart-items/{cartItemId}`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-|   Parameter    |  Type   | Description | Requirement Type |
+|   Parameter    |  Type   | Description | Requirement type |
 |:--------------:|:-------:|:-----------:|:----------------:|
-| liquorQuantity | Integer |   장바구니 수량   |     Required     |
+| liquorQuantity | integer |   장바구니 수량   |     required     |
 
-<br>
-
-* Example Request
+#### Example request
 
 ```json
 {
@@ -482,16 +381,12 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 | Parameter | Type | Description |
 |:---------:|:----:|:-----------:|
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -502,59 +397,41 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
+### 장바구니 전체 조회
 
+#### Constraints
 
-# 장바구니 전체 조회
+| HTTP method | URL         | Authentication | Role |
+|-------------|-------------|----------------|------|
+| GET         | /cart-items | ✅              | 구매자  |
 
-* Authentication
+#### Request param data
 
-Access Token 필요 ✅
-
-<br>
-
-* URL
-
-`GET /cart-items`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
-
-* Example Request
+#### Example request
 
 ```json
-{
-}
+
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 |   Parameter    |  Type   |  Description  |
 |:--------------:|:-------:|:-------------:|
-|       id       | Integer |  장바구니 아이템 Id  |    
-|   liquorName   | Integer | 장바구니 아이템  이름  |  
-|  liquorPrice   | String  | 장바구니 아이템  가격  |    
-|    imageUrl    | String  | 장바구니 아이템  이미지 |   
-| liquorQuantity | Integer | 장바구니 아이템  수량  | 
+|       id       | integer |  장바구니 아이템 Id  |    
+|   liquorName   | integer | 장바구니 아이템  이름  |  
+|  liquorPrice   | string  | 장바구니 아이템  가격  |    
+|    imageUrl    | string  | 장바구니 아이템  이미지 |   
+| liquorQuantity | integer | 장바구니 아이템  수량  | 
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -575,53 +452,35 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
+### 장바구니 상품 삭제
 
-# 장바구니 삭제
+#### Constraints
 
-## 장바구니 상품 삭제
+| HTTP method | URL                      | Authentication | Role |
+|-------------|--------------------------|----------------|------|
+| DELETE      | /cart-items/{cartItemId} | ✅              | 구매자  |
 
-* Authentication
+#### Request param data
 
-Access Token 필요 ✅
-
-<br>
-
-* URL
-
-`DELETE /cart-items/{cartItemId}`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
-
-* Example Request
+#### Example request
 
 ```json
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 | Parameter | Type | Description |
 |:---------:|:----:|:-----------:|
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -632,51 +491,35 @@ Access Token 필요 ✅
 }
 ```
 
-## 장바구니 목록 삭제
+### 장바구니 목록 삭제
 
-* Authentication
+#### Constraints
 
-Access Token 필요 ✅
+| HTTP method | URL         | Authentication | Role |
+|-------------|-------------|----------------|------|
+| DELETE      | /cart-items | ✅              | 구매자  |
 
-<br>
+#### Request param data
 
-* URL
-
-`DELETE /cart-items`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
-
-* Example Request
+#### Example request
 
 ```json
-{
-}
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 | Parameter | Type | Description |
 |:---------:|:----:|:-----------:|
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -686,41 +529,34 @@ Access Token 필요 ✅
   "data": null
 }
 ```
-# 멤버 등록
 
-* Authentication
+## 회원 endpoint
 
-Access Token 필요 ❌
+### 회원 등록
 
-<br>
+#### Constraints
 
-* URL
+| HTTP method | URL      | Authentication | Role |
+|-------------|----------|----------------|------|
+| POST        | /members | ❌              |      |
 
-`POST /members`
+#### Request param data
 
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter |  Type  | Description | Requirement Type |
+| Parameter |  Type  | Description | Requirement type |
 |:---------:|:------:|:-----------:|:----------------:|
-| roleName  | String |     역할      |     Optional     |
-|   email   | String |     이메일     |     Required     |
-| password  | String |    비밀번호     |     Required     |
-|   name    | String |     이름      |     Required     |
-|  mileage  | String |    마일리지     |     Required     |
-|  address  | String |     주소      |     Required     |
+| roleName  | string |     역할      |                  |
+|   email   | string |     이메일     |     required     |
+| password  | string |    비밀번호     |     required     |
+|   name    | string |     이름      |     required     |
+|  mileage  | string |    마일리지     |     required     |
+|  address  | string |     주소      |     required     |
 
-<br>
-
-* Example Request
+#### Example request
 
 ```json
 {
@@ -732,16 +568,13 @@ Access Token 필요 ❌
   "address": "잠실역 루터회관"
 }
 ```
-<br>
 
-* Response Parameters
+#### Response parameters
 
 | Parameter | Type | Description |
 |:---------:|:----:|:-----------:|
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -752,58 +585,40 @@ Access Token 필요 ❌
 }
 ```
 
-<br>
+### 회원 조회
 
-# 멤버 조회
+#### Constraints
 
-* Authentication
+| HTTP method | URL      | Authentication | Role |
+|-------------|----------|----------------|------|
+| GET         | /members | ✅              | 구매자  |
 
-Access Token 필요 ✅
+#### Request param data
 
-<br>
-
-* URL
-
-`GET /members`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-  <br>
-
-* Example Request
+#### Example request
 
 ```json
-{
-}
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 | Parameter |  Type  | Description |
 |:---------:|:------:|:-----------:|
-| roleName  | String |     역할      |    
-|   email   | String |     이메일     |    
-|   name    | String |     이름      |    
-|  mileage  | String |    마일리지     |   
-|  address  | String |     주소      |     
+| roleName  | string |     역할      |    
+|   email   | string |     이메일     |    
+|   name    | string |     이름      |    
+|  mileage  | string |    마일리지     |   
+|  address  | string |     주소      |     
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -823,56 +638,40 @@ Access Token 필요 ✅
 }
 ```
 
-# 멤버 수정
+### 회원 수정
 
-* Authentication
+#### Constraints
 
-Access Token 필요 ✅
+| HTTP method | URL      | Authentication | Role |
+|-------------|----------|----------------|------|
+| PATCH       | /members | ✅              | 구매자  |
 
-<br>
+#### Request param data
 
-* URL
-
-`PATCH /members`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter |  Type  | Description | Requirement Type |
+| Parameter |  Type  | Description | Requirement type |
 |:---------:|:------:|:-----------:|:----------------:|
-| password  | String |    비밀번호     |     Required     |
-|   name    | String |     이름      |     Required     |
-|  address  | String |     주소      |     Required     |
+| password  | string |    비밀번호     |     required     |
+|   name    | string |     이름      |     required     |
+|  address  | string |     주소      |     required     |
 
 - 비밀 번호, 이름 , 주소만 바꿀 수 있다.
 
-<br>
-
-* Example Request
+#### Example request
 
 ```json
-{
-}
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 | Parameter | Type | Description |
 |:---------:|:----:|:-----------:|
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -883,38 +682,26 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
+### 회원 마일리지 충전
 
-# 멤버 마일리지 충전
+#### Constraints
 
-* Authentication
+| HTTP method | URL              | Authentication | Role |
+|-------------|------------------|----------------|------|
+| PATCH       | /members/mileage | ✅              | 구매자  |
 
-Access Token 필요 ✅
+#### Request param data
 
-<br>
-
-* URL
-
-`PATCH /members/mileage`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter |  Type  | Description | Requirement Type |
+| Parameter |  Type  | Description | Requirement type |
 |:---------:|:------:|:-----------:|:----------------:|
-|  mileage  | String |    마일리지     |     Required     |
+|  mileage  | string |    마일리지     |     required     |
 
-<br>
-
-* Example Request
+#### Example request
 
 ```json
 {
@@ -922,16 +709,12 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 | Parameter | Type | Description |
 |:---------:|:----:|:-----------:|
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -942,53 +725,35 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
+### 회원 삭제
 
-# 멤버 삭제
+#### Constraints
 
-* Authentication
+| HTTP method | URL      | Authentication | Role |
+|-------------|----------|----------------|------|
+| DELETE      | /members | ✅              | 구매자  |
 
-Access Token 필요 ✅
+#### Request param data
 
-<br>
-
-* URL
-
-`DELETE /members`
-
-<br>
-
-* Request Param Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
+#### Request form data
 
-* Request Form Data
-
-| Parameter | Type | Description | Requirement Type |
+| Parameter | Type | Description | Requirement type |
 |:---------:|:----:|:-----------:|:----------------:|
 
-<br>
-
-* Example Request
+#### Example request
 
 ```json
-{
-}
 ```
 
-<br>
-
-* Response Parameters
+#### Response parameters
 
 | Parameter | Type | Description |
 |:---------:|:----:|:-----------:|
 
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
@@ -999,71 +764,55 @@ Access Token 필요 ✅
 }
 ```
 
-<br>
 -----------------------------------------------------------------------------
 
-# API 명세 템플릿
+### API 명세 템플릿
 
-* Authentication
+#### Constraints
 
-Access Token 필요 ✅ | ❌
+| HTTP method | URL       | Authentication | Role     |
+|-------------|-----------|----------------|----------|
+| POST        | /examples | ✅, ❌           | 구매자, 판매자 |
 
-<br>
+#### Request param data
 
-* URL
+| Parameter |  Type   | Description | Requirement type |
+|:---------:|:-------:|:-----------:|:----------------:|
+|   page    | integer |     페이지     |     required     |
+|   size    | integer |   페이지 크기    |                  |
 
-`POST /examples?page=&size=`
+#### Request form data
 
-<br>
+| Parameter  | Type | Description | Requirement type |
+|:----------:|:----:|:-----------:|:----------------:|
+|  orderId   | Long |   주문번호 id   |     required     |
+| categoryId | Long |   카테고리 id   |                  |
 
-* Request Param Data
-
-|Parameter|Type|Description|Requirement Type|
-|:---:|:---:|:---:|:---:|
-|page|Integer|페이지|Optional|
-|size|Integer|페이지 크기|Optional|
-
-<br>
-
-* Request Form Data
-
-|Parameter|Type|Description|Requirement Type|
-|:---:|:---:|:---:|:---:|
-|orderId|Long|주문번호 id|Required|
-|categoryId|Long|카테고리 id|Optional|
-
-<br>
-
-* Example Request
+#### Example request
 
 ```json
 {
-    "orderId": 1,
-    "categoryId": 23
+  "orderId": 1,
+  "categoryId": 23
 }
 ```
 
-<br>
+#### Response parameters
 
-* Response Parameters
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
 
-|Parameter|Type|Description|
-|:---:|:---:|:---:|
-
-
-<br>
-
-* Example Response
+#### Example response
 
 ```json
 {
-    "status": 201,
-    "code": "L101",
-    "message": "술 등록이 완료되었습니다.",
-    "data": null
+  "status": 201,
+  "code": "L101",
+  "message": "술 등록이 완료되었습니다.",
+  "data": null
 }
 ```
 
-<br>
+
 
 
