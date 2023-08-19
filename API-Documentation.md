@@ -410,7 +410,7 @@ Access Token 필요 ✅
 | Parameter | Type | Description | Requirement Type |
 |:---------:|:----:|:-----------:|:----------------:|
 | liquorId  | Long |   주문번호 id   |     Required     |
-| quantity  | Long |   상품 수량  |     Required     |
+| quantity  | Integer |   상품 수량  |     Required     |
 
 <br>
 
