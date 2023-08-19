@@ -189,7 +189,7 @@ Access Token 필요 ❌
 
 * URL
 
-`GET /liquors?page=&size=&region=&type=`
+`GET /liquors?page=&size=&brew=&region=&status=&brand=`
 
 <br>
 
@@ -199,8 +199,10 @@ Access Token 필요 ❌
 |:---------:|:-------:|:-----------:|:----------------:|
 |   page    | Integer |     페이지     |     Optional     |
 |   size    | Integer |   페이지 크기    |     Optional     |
+|   brew    | String  |    제조 방식    |     Optional     |
 |  region   | String  |     지역명     |     Optional     |
-|   type    | String  |    제조 방식    |     Optional     |
+|  status   | String  |     판매 상태     |     Optional     |
+|   brand    | String  |    브랜드    |     Optional     |
 
 <br>
 
