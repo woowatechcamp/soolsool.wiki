@@ -90,3 +90,17 @@ for branch in $(git branch | grep "feature/"); do git branch -D $branch; done
 ```
 
 feature/**에 해당하는 브랜치를 삭제한다.
+
+## wiki clone 
+
+잘 알고 있듯이 일반적인 프로젝트 clone 방법은 다음과 같다.
+
+```
+git clone https://github.com/woowatechcamp/soolsool.git
+```
+
+wiki를 clone하기 위해선 다음과 같이 `.wiki`를 추가한다.
+
+```
+git clone https://github.com/woowatechcamp/soolsool.wiki.git
+```
