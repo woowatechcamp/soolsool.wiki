@@ -350,7 +350,7 @@ public ResponseEntity<ApiResponse> get(){
   "status": 201,
   "code": "C101",
   "message": "장바구니 상품 등록이 완료되었습니다.",
-  "data": null
+  "data": 1 
 }
 ```
 
@@ -425,10 +425,10 @@ public ResponseEntity<ApiResponse> get(){
 
 |   Parameter    |  Type   |  Description  |
 |:--------------:|:-------:|:-------------:|
-|       id       | integer |  장바구니 아이템 Id  |    
-|   liquorName   | integer | 장바구니 아이템  이름  |  
-|  liquorPrice   | string  | 장바구니 아이템  가격  |    
-|    imageUrl    | string  | 장바구니 아이템  이미지 |   
+|       id       | Long  |  장바구니 아이템 Id  |    
+|   liquorName   | String | 장바구니 아이템  이름  |  
+|  liquorPrice   | String  | 장바구니 아이템  가격  |    
+|    imageUrl    | String  | 장바구니 아이템  이미지 |   
 | liquorQuantity | integer | 장바구니 아이템  수량  | 
 
 #### Example response
@@ -484,7 +484,7 @@ public ResponseEntity<ApiResponse> get(){
 
 ```json
 {
-  "status": 204,
+  "status": 200,
   "code": "C101",
   "message": "장바구니 삭제가 완료되었습니다.",
   "data": null
@@ -523,7 +523,7 @@ public ResponseEntity<ApiResponse> get(){
 
 ```json
 {
-  "status": 204,
+  "status": 200,
   "code": "C101",
   "message": "장바구니의 모든 품목이 삭제되었습니다.",
   "data": null
