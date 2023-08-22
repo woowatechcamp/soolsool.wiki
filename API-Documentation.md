@@ -815,4 +815,180 @@ public ResponseEntity<ApiResponse> get(){
 
 
 
+## 주문서 endpoint
+
+### 주문서 등록
+
+#### Constraints
+
+| HTTP method | URL       | Authentication | Role   |
+|-------------|-----------|----------------|--------|
+| POST        | /receipts | ✅              | 모든 사용자 |
+
+#### Request param data
+
+| Parameter | Type | Description | Requirement type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+#### Request form data
+
+| Parameter | Type | Description | Requirement type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+#### Example request
+
+```json
+```
+
+#### Response parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+#### Example response
+
+```json
+{
+  "status": 201,
+  "code": "R101",
+  "message": "주문서 등록이 완료되었습니다.",
+  "data": null
+}
+```
+
+### 주문서 조회
+
+#### Constraints
+
+| HTTP method | URL                    | Authentication | Role   |
+|-------------|------------------------|----------------|--------|
+| GET         | /receipts/{receiptsId} | ✅              | 모든 사용자 |
+
+#### Request param data
+
+| Parameter | Type | Description | Requirement type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+#### Request form data
+
+| Parameter | Type | Description | Requirement type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+#### Example request
+
+```json
+```
+
+#### Response parameters
+
+- ReceiptResponse
+
+|      Parameter      |           Type            | Description |
+|:-------------------:|:-------------------------:|:-----------:|
+|         id          |           Long            |   주문서 아이디   |          
+|      memberId       |           Long            |    멤버 ID    |   
+|    receiptStatus    |          String           |   주문서 상태    |    
+| originalTotalPrice  |          String           |   총 주문 금액   |   
+|    mileageUsage     |          String           |  마일리지 사용량   |    
+| purchasedTotalPrice |          String           |    실구매가     |    
+|    totalQuantity    |            int            |    총 수량     |    
+| receiptItemResponse | List<ReceiptItemResponse> |     주소      |    
+
+- ReceiptItemResponse
+
+|    Parameter    |  Type   | Description |
+|:---------------:|:-------:|:-----------:|
+|    liquorId     | string  |    술 ID     |          
+|    memberId     | string  |    멤버 ID    |   
+|      brew       | string  |     종류      |    
+|     region      | string  |     지역      |   
+|     status      | string  |    판매 상태    |    
+|      name       | string  |    술 이름     |    
+|      price      | string  |     가격      |    
+|      brand      | Integer |     브랜드     |    
+|    imageUrl     | string  |     이미지     |   
+|      stock      | string  |     재고      |    
+|     alcohol     | string  |     도수      |   
+|     volume      | string  |     용량      |    
+| expiration_date | string  |    유통기한     |
+
+#### Example response
+
+```json
+{
+  "status": 200,
+  "code": "R103",
+  "message": "주문서가 정상적으로 검색되었습니다.",
+  "data": {
+    "id": 3,
+    "memberId": 3,
+    "receiptStatus": "INPROGRESS",
+    "originalTotalPrice": "12000",
+    "mileageUsage": "1000",
+    "purchasedTotalPrice": "11000",
+    "totalQuantity": 1,
+    "receiptItemResponse": [
+      {
+        "liquorId": 1,
+        "quantity": 1,
+        "memberId": 1,
+        "brew": "막걸리",
+        "region": "서울",
+        "status": "SALE",
+        "name": "안동소주",
+        "price": "4500",
+        "brand": "일품",
+        "imageUrl": "soolsool.png",
+        "stock": "100",
+        "alcohol": "25",
+        "volume": "1",
+        "expiration_date": "2021-12-31"
+      }
+    ]
+  }
+}
+```
+
+### 주문서 수정
+
+#### Constraints
+
+| HTTP method | URL       | Authentication | Role   |
+|-------------|-----------|----------------|--------|
+| PATCH       | /receipts | ✅              | 모든 사용자 |
+
+#### Request param data
+
+| Parameter | Type | Description | Requirement type |
+|:---------:|:----:|:-----------:|:----------------:|
+
+#### Request form data
+
+|     Parameter     |  Type  | Description | Requirement type |
+|:-----------------:|:------:|:-----------:|:----------------:|
+| receiptStatusType | String |   주문서 상태    |     Required     |
+
+#### Example request
+
+```json
+{
+  "receiptStatusType": "CANCELED"
+}
+```
+
+#### Response parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+#### Example response
+
+```json
+{
+  "status": 201,
+  "code": "R102",
+  "message": "주문서 상태 변경이 완료되었습니다.",
+  "data": null
+}
+```
 
