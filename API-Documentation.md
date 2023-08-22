@@ -851,7 +851,6 @@ public ResponseEntity<ApiResponse> get(){
 |    Parameter    |  Type   | Description |
 |:---------------:|:-------:|:-----------:|
 |    liquorId     | string  |    술 ID     |          
-|    memberId     | string  |    멤버 ID    |   
 |      brew       | string  |     종류      |    
 |     region      | string  |     지역      |   
 |     status      | string  |    판매 상태    |    
@@ -883,7 +882,6 @@ public ResponseEntity<ApiResponse> get(){
       {
         "liquorId": 1,
         "quantity": 1,
-        "memberId": 1,
         "brew": "막걸리",
         "region": "서울",
         "status": "SALE",
