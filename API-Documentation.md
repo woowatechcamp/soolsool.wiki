@@ -764,54 +764,6 @@ public ResponseEntity<ApiResponse> get(){
 }
 ```
 
------------------------------------------------------------------------------
-
-### API 명세 템플릿
-
-#### Constraints
-
-| HTTP method | URL       | Authentication | Role     |
-|-------------|-----------|----------------|----------|
-| POST        | /examples | ✅, ❌           | 구매자, 판매자 |
-
-#### Request param data
-
-| Parameter |  Type   | Description | Requirement type |
-|:---------:|:-------:|:-----------:|:----------------:|
-|   page    | integer |     페이지     |     required     |
-|   size    | integer |   페이지 크기    |                  |
-
-#### Request form data
-
-| Parameter  | Type | Description | Requirement type |
-|:----------:|:----:|:-----------:|:----------------:|
-|  orderId   | Long |   주문번호 id   |     required     |
-| categoryId | Long |   카테고리 id   |                  |
-
-#### Example request
-
-```json
-{
-  "orderId": 1,
-  "categoryId": 23
-}
-```
-
-#### Response parameters
-
-| Parameter | Type | Description |
-|:---------:|:----:|:-----------:|
-
-#### Example response
-
-```json
-{
-  "status": 201,
-  "code": "L101",
-  "message": "술 등록이 완료되었습니다.",
-  "data": null
-}
-```
 
 
 
@@ -991,4 +943,55 @@ public ResponseEntity<ApiResponse> get(){
   "data": null
 }
 ```
+-----------------------------------------------------------------------------
+
+### API 명세 템플릿
+
+#### Constraints
+
+| HTTP method | URL       | Authentication | Role     |
+|-------------|-----------|----------------|----------|
+| POST        | /examples | ✅, ❌           | 구매자, 판매자 |
+
+#### Request param data
+
+| Parameter |  Type   | Description | Requirement type |
+|:---------:|:-------:|:-----------:|:----------------:|
+|   page    | integer |     페이지     |     required     |
+|   size    | integer |   페이지 크기    |                  |
+
+#### Request form data
+
+| Parameter  | Type | Description | Requirement type |
+|:----------:|:----:|:-----------:|:----------------:|
+|  orderId   | Long |   주문번호 id   |     required     |
+| categoryId | Long |   카테고리 id   |                  |
+
+#### Example request
+
+```json
+{
+  "orderId": 1,
+  "categoryId": 23
+}
+```
+
+#### Response parameters
+
+| Parameter | Type | Description |
+|:---------:|:----:|:-----------:|
+
+#### Example response
+
+```json
+{
+  "status": 201,
+  "code": "L101",
+  "message": "술 등록이 완료되었습니다.",
+  "data": null
+}
+```
+
+
+
 
