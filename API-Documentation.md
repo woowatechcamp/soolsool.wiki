@@ -814,7 +814,7 @@ public ResponseEntity<ApiResponse> get(){
 
 | HTTP method | URL                    | Authentication | Role   |
 |-------------|------------------------|----------------|--------|
-| GET         | /receipts/{receiptsId} | ✅              | 모든 사용자 |
+| GET         | /receipts/{receiptId} | ✅              | 모든 사용자 |
 
 #### Request param data
 
@@ -907,7 +907,7 @@ public ResponseEntity<ApiResponse> get(){
 
 | HTTP method | URL       | Authentication | Role   |
 |-------------|-----------|----------------|--------|
-| PATCH       | /receipts | ✅              | 모든 사용자 |
+| PATCH       | /receipts/{receiptId} | ✅              | 모든 사용자 |
 
 #### Request param data
 
