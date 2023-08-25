@@ -4,10 +4,10 @@
 
 ```java
 @GetMapping("/hello")
-public ResponseEntity<ApiResponse> get(){
+public ResponseEntity<ApiResponse> get() {
 
     return ResponseEntity.ok(ApiResponse.of(DefaultResultCode.DEFAULT_RESULT_CODE,data));
-    }
+}
 ```
 
 ### 정상 응답
@@ -131,6 +131,7 @@ public ResponseEntity<ApiResponse> get(){
 |   stock   | integer |   술 재고량   |
 |  alcohol  | double  |    술 도수    |
 |  volume   | integer |    술 용량    |
+| relatedLiquors | LiquorElementResponse | 함께 많이 구매된 상품 목록 |
 
 #### Example response
 
@@ -146,7 +147,16 @@ public ResponseEntity<ApiResponse> get(){
     "imageUrl": "soolsool.png",
     "stock": 100,
     "alcohol": 25,
-    "volume": 1
+    "volume": 1,
+    "relatedLiquors": [
+        {
+            "id": 5,
+            "name": "얼음딸기주",
+            "price": "4500",
+            "imageUrl": "/strawberry-url",
+            "stock": 99
+        }
+    ]
   }
 }
 ```
