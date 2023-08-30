@@ -1,7 +1,7 @@
-### 인수 테스트 (@SpringBootTest)
+### 인수 테스트
 - Controller (Happy Case, RestAssured Test)
 
-### 통합 테스트 (@SpringBootTest)
+### 통합 테스트
 - Controller (선택) -> RestAssured Test
 - Service (UnHappy Case)
 - Repository - 추가 정의 메서드 위주 (Happy Case, @DataJpaTest)
