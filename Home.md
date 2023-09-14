@@ -1,5 +1,3 @@
-Welcome to the soolsool wiki!
-
 # API 문서 
 
 [API Documentation](https://github.com/woowatechcamp/soolsool/wiki/API-Documentation)
@@ -36,5 +34,4 @@ Welcome to the soolsool wiki!
 <br>
 [페이징과 한계 돌파](https://github.com/woowatechcamp/soolsool/wiki/%ED%8E%98%EC%9D%B4%EC%A7%95%EA%B3%BC-%ED%95%9C%EA%B3%84-%EB%8F%8C%ED%8C%8C)
 
-
-https://crimson-teacher-a6a.notion.site/9d92c6b246fc40a9bcd4a0ef46fd1bdb?pvs=4
+참고자료 : https://crimson-teacher-a6a.notion.site/9d92c6b246fc40a9bcd4a0ef46fd1bdb?pvs=4
