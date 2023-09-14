@@ -1,4 +1,5 @@
 # 성능 개선기 
+https://crimson-teacher-a6a.notion.site/9d92c6b246fc40a9bcd4a0ef46fd1bdb?pvs=4
 
 [첫 페이지 캐싱](https://github.com/woowatechcamp/soolsool/wiki/%EC%B2%AB-%ED%8E%98%EC%9D%B4%EC%A7%80-%EC%BA%90%EC%8B%B1)
 <br>
