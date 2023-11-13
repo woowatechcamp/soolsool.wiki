@@ -1,26 +1,8 @@
-# API 문서 
+안녕하세요! 우아한테크캠프 6기 쇼핑몰 프로젝트 위키입니다.
 
-[API Documentation](https://github.com/woowatechcamp/soolsool/wiki/API-Documentation)
-<br>
-# 코드 컨벤션 
-[Code convention](https://github.com/woowatechcamp/soolsool/wiki/Code-convention)
-<br> 
-# 개발환경
-[Development environment setting](https://github.com/woowatechcamp/soolsool/wiki/Development-environment-setting)
-<br>
-
-# 도메인 요구사항 정의
-[Feature specification](https://github.com/woowatechcamp/soolsool/wiki/Feature-specification)
-<br><br>
-
-# 깃 컨벤션
-
-[Git convention](https://github.com/woowatechcamp/soolsool/wiki/Git-convention)
-
-<br>
-
-# 테스트 컨벤션
-[Test conventions](https://github.com/woowatechcamp/soolsool/wiki/Test-conventions)
-<br>
-<br>
-
+- [API 문서](https://github.com/woowatechcamp/soolsool/wiki/API-Documentation)
+- [코드 컨벤션](https://github.com/woowatechcamp/soolsool/wiki/Code-convention)
+- [개발 환경](https://github.com/woowatechcamp/soolsool/wiki/Development-environment-setting)
+- [도메인 요구사항 정의](https://github.com/woowatechcamp/soolsool/wiki/Feature-specification)
+- [깃 컨벤션](https://github.com/woowatechcamp/soolsool/wiki/Git-convention)
+- [테스트 컨벤션](https://github.com/woowatechcamp/soolsool/wiki/Test-conventions)
